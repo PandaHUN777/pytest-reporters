@@ -662,8 +662,11 @@ def build_tree_from_coverage(cov: Any, base_dir: str) -> CoverageNode:
     files: List[str] = sorted(data.measured_files())
 
     for filename in files:
-        if filename.startswith(base_dir):
-            rel_path: str = filename[len(base_dir) :].lstrip("/")
+        if filename == base_dir:
+            # The common path of a one-file report is the file itself.
+            rel_path: str = os.path.basename(filename)
+        elif filename.startswith(base_dir):
+            rel_path = filename[len(base_dir) :].lstrip("/")
         else:
             rel_path = filename
 
